@@ -243,10 +243,17 @@ def enviar_email(nome: str, email: str, empresa: str, mensagem: str) -> bool:
     msg.set_content(
         f"Nome: {nome}\nE-mail: {email}\nEmpresa: {empresa or '-'}\n\nMensagem:\n{mensagem}"
     )
-    with smtplib.SMTP(cfg.get("servidor", "smtp.gmail.com"), int(cfg.get("porta", 587)), timeout=20) as s:
-        s.starttls()
-        s.login(usuario, senha)
-        s.send_message(msg)
+    servidor = cfg.get("servidor", "smtpi.kinghost.net")
+    porta = int(cfg.get("porta", 465))
+    if porta == 465:  # SSL direto (KingHost)
+        with smtplib.SMTP_SSL(servidor, porta, timeout=20) as s:
+            s.login(usuario, senha)
+            s.send_message(msg)
+    else:  # 587 com STARTTLS (Gmail e outros)
+        with smtplib.SMTP(servidor, porta, timeout=20) as s:
+            s.starttls()
+            s.login(usuario, senha)
+            s.send_message(msg)
     return True
 
 
