@@ -28,11 +28,12 @@ streamlit run app.py
    `.streamlit/secrets.toml.example` com os dados reais (veja abaixo) e salve.
 4. O link público fica no formato `https://nome-escolhido.streamlit.app`.
 
-## E-mail do formulário (Gmail)
-- Use uma conta Gmail para ENVIAR as mensagens (ex.: uma conta só da empresa).
-- Ative a verificação em duas etapas e crie uma **senha de app** (16 caracteres) em
-  Conta Google → Segurança → Senhas de app.
-- O destino das mensagens é `destino` nos Secrets (hoje: automacao@fourengenharia.com.br).
+## E-mail do formulário (KingHost)
+- O envio usa o servidor SMTP da KingHost: `smtpi.kinghost.net`, porta `465` (SSL).
+- `usuario` = e-mail completo da conta (o mesmo do webmail) e `senha` = a senha dessa conta.
+- `destino` = quem recebe as mensagens (hoje: automacao@fourengenharia.com.br).
+- Cole tudo em **Settings → Secrets** do app no Streamlit Cloud (nunca no GitHub).
+- Alternativa com Gmail: veja o exemplo comentado em `.streamlit/secrets.toml.example`.
 - Sem os Secrets, o site funciona normalmente e o formulário pede para escrever direto ao e-mail.
 
 ## Editar textos
@@ -42,3 +43,13 @@ na seção "TEXTOS E DADOS DA EMPRESA". Faça o commit no GitHub e o site atuali
 ## Observações
 - Apps gratuitos "dormem" após dias sem visitas; a primeira visita depois disso demora alguns segundos.
 - O plano gratuito não aceita domínio próprio (www.welcam.com.br); só o link `.streamlit.app`.
+
+## Logos de clientes
+
+Os logos ficam em `assets/clientes/`, um arquivo por cliente (png, jpg, jpeg, webp ou svg).
+Para incluir um cliente novo, coloque o arquivo nessa pasta, faça `git add .`, `git commit` e `git push`.
+O site lê a pasta sozinho, sem mexer no `app.py`.
+
+- Ordem: alfabética pelo nome do arquivo. Para escolher a ordem, comece o nome com número (`01-abb.png`, `02-weg.png`).
+- Use o logo recortado rente, com fundo branco ou transparente.
+- Para tirar um cliente, apague o arquivo.

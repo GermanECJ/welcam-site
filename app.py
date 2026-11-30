@@ -70,7 +70,9 @@ st.set_page_config(
 def img(nome: str) -> str:
     """Devolve a imagem como data URI para usar dentro do HTML."""
     caminho = ASSETS / nome
-    mime = "image/png" if caminho.suffix == ".png" else "image/jpeg"
+    mime = {".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".gif": "image/gif"}.get(
+        caminho.suffix.lower(), "image/jpeg"
+    )
     return f"data:{mime};base64," + base64.b64encode(caminho.read_bytes()).decode()
 
 
@@ -117,7 +119,8 @@ html,body,[class*="st-"],.stApp{{font-family:'Barlow',system-ui,sans-serif}}
 .st-key-formcard button[kind="primaryFormSubmit"],.st-key-formcard button[kind="primary"]{{background:{NAVY};border:0;min-height:52px;font-size:17px;font-weight:600;border-radius:6px;width:100%}}
 .st-key-formcard button p{{color:#fff!important}}
 .st-key-formcard [data-testid="stAlert"]{{margin-top:.5rem}}
-@media (max-width:700px){{.w h2{{font-size:32px}}}}
+.logo-cli{{max-height:72px;max-width:180px;width:auto;height:auto;display:block}}
+@media (max-width:700px){{.w h2{{font-size:32px}}.logo-cli{{max-height:52px!important;max-width:130px!important}}.logos-cli{{gap:28px 24px!important;padding:28px 16px!important}}}}
 </style>""",
     unsafe_allow_html=True,
 )
@@ -183,7 +186,7 @@ st.markdown(
 
 # ---------------------------------------------------------------- soluções
 st.markdown(
-    f"""<div id="solucoes" style="background:#F2F4F7"><div class="w"><div class="sec-head"><span class="eyebrow">Nossas soluções</span><h2>Quatro tipos de jiga para a sua produção</h2></div>
+    f"""<div id="solucoes" style="background:#F2F4F7"><div class="w"><div class="sec-head"><span class="eyebrow">Nossas soluções</span><h2>Jigas para cada etapa da sua produção</h2></div>
 <div class="row">
 <article class="card"><img src="{img('interface.jpg')}" alt="Quatro jigas de interface com conectores e travas" style="object-position:50% 68%"><div class="b"><h3>Jigas de interface</h3><p>Conectam a placa ao equipamento de teste, com conectores e travas mecânicas feitos sob medida.</p></div></article>
 <article class="card"><img src="{img('teste.jpg')}" alt="Jiga de teste eletrônico com duas garras e tela touch" style="object-position:50% 62%"><div class="b"><h3>Jigas de teste eletrônico</h3><p>Teste funcional de placas com resultado de aprovado ou reprovado na tela e controle da fonte de bancada.</p></div></article>
@@ -191,13 +194,27 @@ st.markdown(
 <article class="card" style="flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:stretch">
 <img src="{img('inspecao.jpg')}" alt="Jiga de inspeção por câmera: câmera, notebook e painel de placas sobre a bancada" style="flex:0 1 440px;width:440px;max-width:100%;aspect-ratio:auto;object-fit:initial">
 <div style="flex:1 1 360px;min-width:0;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:14px"><span class="eyebrow">Inspeção</span><h3 style="font-size:30px;line-height:1.15;font-weight:700">Jigas de inspeção por câmera</h3><p style="font-size:17px;line-height:1.6;color:#3A4560">Posicionam o painel de placas diante da câmera para a inspeção visual na tela do computador.</p></div></article>
+<article class="card" style="flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:stretch;background:#fff">
+<div style="flex:1 1 360px;min-width:0;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:14px"><span class="eyebrow">Controle de temperatura</span><h3 style="font-size:30px;line-height:1.15;font-weight:700">Jiga Cage para termo retrátil</h3><p style="font-size:17px;line-height:1.6;color:#3A4560">Aplica o calor do termo retrátil com controle de temperatura e tela touch, para um resultado igual em cada peça.</p></div>
+<img src="{img('jiga-cage.jpg')}" alt="Jiga Cage para termo retrátil com controle de temperatura e tela touch" style="flex:0 1 440px;width:440px;max-width:100%;aspect-ratio:auto;object-fit:initial"></article>
+</div></div></div>""",
+    unsafe_allow_html=True,
+)
+
+# ---------------------------------------------------------------- fabricação
+st.markdown(
+    f"""<div id="fabricacao"><div class="w"><div class="sec-head"><span class="eyebrow">Fabricação própria</span><h2>Máquinas que fazem a sua jiga</h2></div>
+<div class="row">
+<figure style="flex:1 1 300px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px"><img src="{img('centro-usinagem.jpg')}" alt="Centro de usinagem fresando uma placa" style="width:100%;height:300px;object-fit:cover;object-position:50% 55%;border-radius:12px;display:block"><figcaption style="font-size:16px;font-weight:600;color:{NAVY}">Centro de usinagem</figcaption></figure>
+<figure style="flex:1 1 300px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px"><img src="{img('router-cnc.jpg')}" alt="Router CNC cortando um canal na placa" style="width:100%;height:300px;object-fit:cover;object-position:50% 60%;border-radius:12px;display:block"><figcaption style="font-size:16px;font-weight:600;color:{NAVY}">Router CNC</figcaption></figure>
+<figure style="flex:1 1 300px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px"><img src="{img('impressora-3d.jpg')}" alt="Impressora 3D com peça impressa e placas WELCAM" style="width:100%;height:300px;object-fit:cover;object-position:50% 60%;border-radius:12px;display:block"><figcaption style="font-size:16px;font-weight:600;color:{NAVY}">Impressão 3D</figcaption></figure>
 </div></div></div>""",
     unsafe_allow_html=True,
 )
 
 # ---------------------------------------------------------------- casos
 st.markdown(
-    f"""<div id="casos"><div class="w"><div class="sec-head"><span class="eyebrow">Casos</span><h2>Jigas de teste ICT e FCT</h2></div>
+    f"""<div id="casos" style="background:#F2F4F7"><div class="w"><div class="sec-head"><span class="eyebrow">Casos</span><h2>Jigas de teste ICT e FCT</h2></div>
 <div class="row">
 <figure style="flex:1 1 460px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px"><img src="{img('caso-led.jpg')}" alt="Jiga de teste de placas LED com fonte de bancada" style="width:100%;height:340px;object-fit:cover;object-position:75% 50%;border-radius:12px;display:block"><figcaption style="font-size:16px;font-weight:600;color:{NAVY}">Jiga de teste de placas LED · ICT e FCT</figcaption></figure>
 <figure style="flex:1 1 460px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px"><img src="{img('caso-garras.jpg')}" alt="Jiga de teste com garras de pressão sobre a placa" style="width:100%;height:340px;object-fit:cover;object-position:60% 50%;border-radius:12px;display:block"><figcaption style="font-size:16px;font-weight:600;color:{NAVY}">Jiga de teste com garras de pressão · ICT e FCT</figcaption></figure>
@@ -208,7 +225,7 @@ st.markdown(
 # ---------------------------------------------------------------- sobre
 CARD_SOBRE = "flex:1 1 300px;min-width:0;box-sizing:border-box;background:#fff;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:12px"
 st.markdown(
-    f"""<div id="sobre" style="background:#F2F4F7"><div class="w"><div class="sec-head" style="max-width:760px;gap:16px"><span class="eyebrow">Sobre a WELCAM</span><h2>{SOBRE_TITULO}</h2><p style="font-size:18px;line-height:1.65;color:#3A4560">{SOBRE_TEXTO}</p></div>
+    f"""<div id="sobre"><div class="w"><div class="sec-head" style="max-width:760px;gap:16px"><span class="eyebrow">Sobre a WELCAM</span><h2>{SOBRE_TITULO}</h2><p style="font-size:18px;line-height:1.65;color:#3A4560">{SOBRE_TEXTO}</p></div>
 <div class="row">
 <div style="{CARD_SOBRE}"><span class="eyebrow">Missão</span><p style="font-size:18px;line-height:1.6;color:{NAVY}">{MISSAO}</p></div>
 <div style="{CARD_SOBRE}"><span class="eyebrow">Visão</span><p style="font-size:18px;line-height:1.6;color:{NAVY}">{VISAO}</p></div>
@@ -218,15 +235,30 @@ st.markdown(
 )
 
 # ---------------------------------------------------------------- clientes
+# Os logos vêm da pasta assets/clientes: um arquivo por cliente. Para incluir um cliente novo,
+# basta colocar o arquivo lá (png, jpg, jpeg, webp ou svg). O nome do arquivo vira o texto
+# alternativo; para mudar a ordem, comece o nome com número (01-abb.png, 02-weg.png...).
+# O tamanho dos logos está na classe .logo-cli (bloco de estilos no topo).
+
+
+@st.cache_data
+def logos_clientes():
+    pasta = ASSETS / "clientes"
+    ext = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+    arquivos = sorted((f for f in pasta.iterdir() if f.suffix.lower() in ext), key=lambda f: f.name.lower())
+    return [(f.stem.replace("-", " ").replace("_", " "), f"clientes/{f.name}") for f in arquivos]
+
+
+LOGOS_HTML = "".join(
+    f'<img src="{img(arq)}" alt="{nome}" title="{nome}" class="logo-cli">'
+    for nome, arq in logos_clientes()
+)
 st.markdown(
-    f"""<div id="clientes"><div class="w" style="display:flex;flex-direction:column;align-items:center;gap:40px"><div class="sec-head" style="align-items:center;text-align:center;margin:0"><span class="eyebrow">Clientes</span><h2>Empresas que já trabalham conosco</h2></div>
-<div style="width:100%;max-width:860px;box-sizing:border-box;border:1px solid #E3E7EE;border-radius:14px;padding:32px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:32px">
-<img src="{img('clientes.png')}" alt="Logos de clientes: Clamper, Jabil, Cliptech, Michelin, MarGirius, Gauss, Antares, ABB, General Electric e WEG" style="width:100%;max-width:760px;height:auto;display:block">
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px"><img src="{img('stanley.png')}" alt="Stanley" style="height:48px;width:auto;display:block"><img src="{img('audax.png')}" alt="Audax Electronics" style="height:76px;width:auto;display:block"><img src="{img('soft.png')}" alt="Soft Eletrônica" style="height:52px;width:auto;display:block"></div>
-</div></div></div>""",
+    f"""<div id="clientes" style="background:#F2F4F7"><div class="w" style="display:flex;flex-direction:column;align-items:center;gap:40px"><div class="sec-head" style="align-items:center;text-align:center;margin:0"><span class="eyebrow">Clientes</span><h2>Empresas que já trabalham conosco</h2></div>
+<div class="logos-cli" style="width:100%;max-width:1000px;box-sizing:border-box;border:1px solid #E3E7EE;border-radius:14px;padding:40px 32px;background:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px 56px">{LOGOS_HTML}</div>
+</div></div>""",
     unsafe_allow_html=True,
 )
-
 
 # ---------------------------------------------------------------- contato
 def enviar_email(nome: str, email: str, empresa: str, mensagem: str) -> bool:
