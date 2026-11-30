@@ -3,6 +3,7 @@ import base64
 import re
 import smtplib
 import time
+import traceback
 from email.message import EmailMessage
 from pathlib import Path
 
@@ -297,8 +298,14 @@ with st.container(key="contato"):
                             st.success("Mensagem enviada! Responderemos em breve.")
                         else:
                             st.warning(f"O envio automático ainda não está ativo. Escreva para {EMAIL_CONTATO}.")
-                    except Exception:
+                    except Exception as e:
+                        traceback.print_exc()  # aparece em "Manage app > Logs" no Streamlit Cloud
                         st.error(f"Não foi possível enviar agora. Escreva para {EMAIL_CONTATO}.")
+                        try:
+                            if st.secrets["email"].get("depurar", False):
+                                st.code(f"{type(e).__name__}: {e}", language=None)
+                        except Exception:
+                            pass
 
 # ---------------------------------------------------------------- rodapé
 st.markdown(
